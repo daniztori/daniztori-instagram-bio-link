@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تعرفه رسمی تبلیغات و همکاری | DanizTori (@Daniztori)</title>
+    <title>تعرفه تبلیغات در DanizTori (@daniztori)</title>
     
     <!-- Meta SEO -->
-    <meta name="description" content="لیست رسمی تعرفه تبلیغات، استوری، پست، ریلز و پکیج‌های اسپانسری پیج DanizTori (@daniztori)">
-    <meta property="og:title" content="تعرفه رسمی تبلیغات و همکاری | DanizTori">
-    <meta property="og:description" content="تعرفه استوری، پست و پکیج‌های تبلیغاتی در صفحه رسمی دنیزتوری">
+    <meta name="description" content="تعرفه رسمی تبلیغات در پیج اینستاگرام DanizTori - استوری، پست، پک ترکیبی و شرایط ویژه">
+    <meta property="og:title" content="تعرفه تبلیغات در DanizTori">
+    <meta property="og:description" content="تعرفه رسمی استوری، پست و پکیج‌های ترکیبی تبلیغات در صفحه رسمی DanizTori">
     <meta property="og:image" content="https://masoumasoud.github.io/daniztori-instagram-bio-link/vlog_cover.jpg">
     <meta name="theme-color" content="#0c0e14">
     
@@ -37,35 +37,37 @@
             padding-bottom: 40px;
         }
 
-        .ad-section-title {
-            font-size: 1.05rem;
-            font-weight: 800;
+        .ad-section-header {
+            font-size: 1.15rem;
+            font-weight: 900;
             color: var(--text-heading);
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-top: 6px;
+            margin-top: 10px;
             padding: 0 4px;
+            border-bottom: 1px solid var(--border-card);
+            padding-bottom: 8px;
         }
 
-        .ad-section-title i {
-            color: var(--brand-yt);
-        }
+        .ad-section-header.story-header { color: #ff2a55; }
+        .ad-section-header.post-header { color: #00aaff; }
+        .ad-section-header.package-header { color: #ffaa00; }
 
         .ad-items-grid {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .ad-item-card {
             background: var(--card-bg);
             border: 1px solid var(--border-card);
             border-radius: 18px;
-            padding: 14px 18px;
+            padding: 16px 18px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             backdrop-filter: blur(16px);
             box-shadow: var(--shadow-main);
             transition: var(--transition-bounce);
@@ -80,51 +82,95 @@
             box-shadow: var(--shadow-hover);
         }
 
-        .ad-item-card.featured-card {
-            border-color: rgba(255, 42, 85, 0.35);
-            background: linear-gradient(135deg, rgba(255, 42, 85, 0.05), var(--card-bg));
-        }
-
         .ad-card-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
+            gap: 10px;
         }
 
         .ad-card-name {
-            font-size: 0.96rem;
+            font-size: 1rem;
             font-weight: 800;
             color: var(--text-heading);
+            line-height: 1.4;
         }
 
         .ad-card-price {
             font-family: var(--font-fa);
             font-weight: 900;
-            font-size: 0.98rem;
+            font-size: 1.05rem;
             color: #00e676;
-            background: rgba(0, 230, 118, 0.1);
-            padding: 3px 10px;
+            background: rgba(0, 230, 118, 0.12);
+            padding: 4px 12px;
             border-radius: 20px;
-            border: 1px solid rgba(0, 230, 118, 0.25);
+            border: 1px solid rgba(0, 230, 118, 0.28);
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .ad-card-desc {
-            font-size: 0.76rem;
+            font-size: 0.82rem;
             color: var(--text-body);
-            line-height: 1.45;
+            line-height: 1.5;
+            font-style: italic;
         }
 
-        .ad-card-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 0.72rem;
+        .ad-card-location-note {
+            background: rgba(255, 170, 0, 0.08);
+            border: 1px solid rgba(255, 170, 0, 0.2);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.78rem;
             color: #ffaa00;
-            font-weight: 600;
+            line-height: 1.55;
+            margin-top: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
         }
 
-        /* Order Direct CTA Button */
+        body.dark-mode .ad-card-location-note {
+            background: rgba(255, 170, 0, 0.06);
+            color: #ffbb33;
+        }
+
+        /* Conditions & Notes Box */
+        .special-conditions-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-card);
+            border-radius: 18px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-main);
+        }
+
+        .special-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.86rem;
+            color: var(--text-heading);
+            line-height: 1.5;
+        }
+
+        .special-item i {
+            color: var(--brand-yt);
+            margin-top: 4px;
+        }
+
+        .tariff-date {
+            text-align: center;
+            font-size: 0.80rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Direct Order Button */
         .direct-order-btn {
             background: linear-gradient(135deg, #0088cc, #00aaff);
             color: #fff;
@@ -138,7 +184,7 @@
             align-items: center;
             box-shadow: 0 8px 25px rgba(0, 170, 255, 0.35);
             transition: var(--transition-bounce);
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         .direct-order-btn:hover {
@@ -148,16 +194,6 @@
 
         .direct-order-btn:active {
             transform: scale(0.97);
-        }
-
-        .terms-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed var(--border-card);
-            border-radius: 16px;
-            padding: 12px 16px;
-            font-size: 0.76rem;
-            color: var(--text-body);
-            line-height: 1.6;
         }
     </style>
 </head>
@@ -175,8 +211,8 @@
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <div class="brand-text">
-                    <h1 class="brand-name">تعرفه تبلیغات و همکاری</h1>
-                    <p class="brand-sub">پیج رسمی اینستاگرام DanizTori <span dir="ltr">(@daniztori)</span></p>
+                    <h1 class="brand-name">تعرفه تبلیغات در DanizTori</h1>
+                    <p class="brand-sub">صفحه رسمی اینستاگرام DanizTori <span dir="ltr">(@daniztori)</span></p>
                 </div>
             </div>
 
@@ -191,106 +227,132 @@
             </div>
         </header>
 
-        <!-- Category 1: Story Ads -->
-        <div class="ad-section-title">
+        <!-- Category 1: استوری اینستاگرام -->
+        <div class="ad-section-header story-header">
             <i class="fa-solid fa-camera-retro"></i>
-            <span>استوری اینستاگرام</span>
+            <span>استوری اینستاگرام :</span>
         </div>
         <div class="ad-items-grid">
+            
+            <!-- 1. تک استوری بنر ۲۴ ساعته -->
             <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">تک استوری بنر (۲۴ ساعته)</span>
-                    <span class="ad-card-price">۱.۵ میلیون تومان</span>
+                    <span class="ad-card-name">تک استوری بنر ۲۴ ساعته :</span>
+                    <span class="ad-card-price">۱.۵ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">انتشار بنر یا ویدیوی آماده تبلیغ‌کننده به همراه لینک مستقیم و منشن پیج.</p>
+                <p class="ad-card-desc">(هر استوری بیشتر , ۵۰۰ هزارتومان اضافه میشود)</p>
             </div>
 
+            <!-- 2. تک استوری سلفی معرفی خدمات -->
             <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">تک استوری سلفی معرفی خدمات</span>
-                    <span class="ad-card-price">۲ میلیون تومان</span>
+                    <span class="ad-card-name">تک استوری سلفی معرفی خدمات :</span>
+                    <span class="ad-card-price">۲ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">معرفی با کلام به صورت سلفی و بلاگری اختصاصی توسط دنیزتوری.</p>
+                <p class="ad-card-desc">(هر استوری بیشتر , ۱ میلیون تومان اضافه میشود)</p>
             </div>
 
+            <!-- 3. رشته استوری زنجیره‌ای -->
             <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">رشته استوری زنجیره‌ای</span>
-                    <span class="ad-card-price">۴ میلیون تومان</span>
+                    <span class="ad-card-name">رشته استوری زنجیره‌ای :</span>
+                    <span class="ad-card-price">۴ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">زنجیره ۳ استوری مکمل به صورت سناریودار جهت بازدهی و ماندگاری حداکثری.</p>
             </div>
 
+            <!-- 4. رشته استوری سریالی ویدیو سلفی/بلاگری -->
             <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">رشته استوری سریالی سلفی / بلاگری</span>
-                    <span class="ad-card-price">۶ میلیون تومان</span>
+                    <span class="ad-card-name">رشته استوری سریالی ویدیو سلفی/بلاگری :</span>
+                    <span class="ad-card-price">۶ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">پوشش چندمرحله‌ای سلفی و تست محصول/خدمات با تعامل مخاطبان.</p>
             </div>
 
-            <div class="ad-item-card featured-card">
+            <!-- 5. رشته استوری حضوری -->
+            <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">رشته استوری حضور در محل (حضوری)</span>
-                    <span class="ad-card-price">۹ میلیون تومان</span>
+                    <span class="ad-card-name">رشته استوری حضوری ( سناریو + فیلمبردار + ادیت حرفه ای ) :</span>
+                    <span class="ad-card-price">۹ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">سناریونویسی اختصاصی + فیلمبردار + ادیت حرفه‌ای + حضور در مجموعه شما.</p>
-                <div class="ad-card-tag"><i class="fa-solid fa-location-dot"></i> هزینه رفت‌وآمد داخل شهر کرج رایگان است.</div>
+                <div class="ad-card-location-note">
+                    <i class="fa-solid fa-location-dot" style="margin-top: 2px;"></i>
+                    <span>اگر محل تبلیغ داخل شهر کرج باشد، هزینه رفت‌وآمد روی همین تعرفه است. اما اگر خارج از شهر باشد یا مسیر خیلی دوری داشته باشد، هزینه جابه‌جایی و اقامت جداگانه محاسبه می‌شود.</span>
+                </div>
             </div>
+
         </div>
 
-        <!-- Category 2: Post & Reels -->
-        <div class="ad-section-title">
-            <i class="fa-solid fa-film"></i>
-            <span>پست و ریلز اینستاگرام</span>
+        <!-- Category 2: پست اینستاگرام -->
+        <div class="ad-section-header post-header">
+            <i class="fa-solid fa-images"></i>
+            <span>پست اینستاگرام :</span>
         </div>
         <div class="ad-items-grid">
+            
+            <!-- 1. پست معرفی خدمات -->
             <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">پست معرفی خدمات و محصولات</span>
-                    <span class="ad-card-price">۵ میلیون تومان</span>
+                    <span class="ad-card-name">پست معرفی خدمات ( سناریو + فیلمبردار + ادیت ) :</span>
+                    <span class="ad-card-price">۵ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">تولید ریلز/پست ویدیویی جذاب همراه با سناریو و ادیت حرفه‌ای.</p>
             </div>
 
-            <div class="ad-item-card featured-card">
+            <!-- 2. پست معرفی خدمات به صورت حضوری -->
+            <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">پست معرفی خدمات به صورت حضوری</span>
-                    <span class="ad-card-price">۱۲ میلیون تومان</span>
+                    <span class="ad-card-name">پست معرفی خدمات به صورت حضوری ( سناریو + فیلمبردار + ادیت ) :</span>
+                    <span class="ad-card-price">۱۲ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">حضور در لوکیشن کسب‌وکار + سناریونویسی + تصویربرداری حرفه‌ای با موتور.</p>
+                <div class="ad-card-location-note">
+                    <i class="fa-solid fa-location-dot" style="margin-top: 2px;"></i>
+                    <span>اگر محل تبلیغ داخل شهر کرج باشد، هزینه رفت‌وآمد روی همین تعرفه است. اما اگر خارج از شهر باشد یا مسیر خیلی دوری داشته باشد، هزینه جابه‌جایی و اقامت جداگانه محاسبه می‌شود.</span>
+                </div>
             </div>
+
         </div>
 
-        <!-- Category 3: Combined Packages -->
-        <div class="ad-section-title">
+        <!-- Category 3: پک ترکیبی -->
+        <div class="ad-section-header package-header">
             <i class="fa-solid fa-box-open"></i>
-            <span>پکیج‌های ترکیبی اقتصادی</span>
+            <span>پک ترکیبی :</span>
         </div>
         <div class="ad-items-grid">
+            
+            <!-- 1. پست + ۲ استوری مکمل -->
             <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">پست + ۲ استوری مکمل</span>
-                    <span class="ad-card-price">۷ میلیون تومان</span>
+                    <span class="ad-card-name">پست + ۲ استوری مکمل :</span>
+                    <span class="ad-card-price">۷ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">پست اختصاصی به همراه ۲ استوری پشتیبان جهت یادآوری و افزایش ورودی.</p>
             </div>
 
-            <div class="ad-item-card featured-card">
+            <!-- 2. پست + ۲ استوری مکمل (حضوری) -->
+            <div class="ad-item-card">
                 <div class="ad-card-top">
-                    <span class="ad-card-name">پست + ۲ استوری مکمل (حضوری)</span>
-                    <span class="ad-card-price">۱۳ میلیون تومان</span>
+                    <span class="ad-card-name">پست + ۲ استوری مکمل (حضوری) :</span>
+                    <span class="ad-card-price">۱۳ میلیون تومن</span>
                 </div>
-                <p class="ad-card-desc">پکیج کامل حضور در مجموعه + پست ریلز ماندگار + ۲ استوری اختصاصی.</p>
+                <div class="ad-card-location-note">
+                    <i class="fa-solid fa-location-dot" style="margin-top: 2px;"></i>
+                    <span>اگر محل تبلیغ داخل شهر کرج باشد، هزینه رفت‌وآمد روی همین تعرفه است. اما اگر خارج از شهر باشد یا مسیر خیلی دوری داشته باشد، هزینه جابه‌جایی و اقامت جداگانه محاسبه می‌شود.</span>
+                </div>
             </div>
+
         </div>
 
-        <!-- Terms & Conditions Box -->
-        <div class="terms-box">
-            <strong style="color: var(--text-heading); display: block; margin-bottom: 4px;"><i class="fa-solid fa-circle-info"></i> شرایط و قوانین همکاری:</strong>
-            • برای پست‌های مشترک (Collaboration) مبلغ <strong>۳ میلیون تومان</strong> به تعرفه افزوده می‌شود.<br>
-            • برای خارج از محدوده شهر کرج، هزینه ایاب‌وذهاب به صورت جداگانه توافق می‌شود.<br>
-            • هماهنگی نهایی پس از بررسی و تایید محتوای تبلیغاتی انجام می‌پذیرد.
+        <!-- Special Conditions: Collaboration & Financial Ads -->
+        <div class="special-conditions-box">
+            <div class="special-item">
+                <i class="fa-solid fa-handshake"></i>
+                <span><strong>پست collaboration :</strong> مبلغ <strong>۳ میلیون تومن</strong> به تعرفه های بالا اضافه می‌شود.</span>
+            </div>
+            <div class="special-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span><strong>تبلیغات مجموعه‌های مالی :</strong> <strong>۵۰٪ افزایش تعرفه</strong> پیدا میکنند.</span>
+            </div>
+            <div class="tariff-date">
+                تاریخ تنظیم تعرفه : مرداد ۱۴۰۵
+            </div>
         </div>
 
         <!-- Direct Telegram Order CTA Button -->
