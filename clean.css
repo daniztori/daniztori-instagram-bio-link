@@ -764,6 +764,74 @@ body.dark-mode .warn-icon.high-beam-icon {
 .collab-icon {
     background: rgba(16, 185, 129, 0.12);
     color: var(--brand-collab);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    animation: collabPulse 3.5s ease-in-out infinite;
+    position: relative;
+}
+
+.collab-icon i {
+    display: inline-block;
+    animation: collabHandshake 3.5s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+@keyframes collabPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        background: rgba(16, 185, 129, 0.12);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
+        background: rgba(16, 185, 129, 0.22);
+    }
+}
+
+@keyframes collabHandshake {
+    0%, 65%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    70% {
+        transform: rotate(-12deg) scale(1.12);
+    }
+    76% {
+        transform: rotate(10deg) scale(1.12);
+    }
+    82% {
+        transform: rotate(-8deg) scale(1.1);
+    }
+    88% {
+        transform: rotate(5deg) scale(1.05);
+    }
+    94% {
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+.action-card[href*="direct"] {
+    border-color: rgba(16, 185, 129, 0.22);
+    position: relative;
+    overflow: hidden;
+}
+
+.action-card[href*="direct"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.08), transparent);
+    animation: collabShimmer 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes collabShimmer {
+    0%, 50% {
+        left: -100%;
+    }
+    100% {
+        left: 200%;
+    }
 }
 
 .action-card:hover .action-icon, .yt-trigger-btn:hover .action-icon {
