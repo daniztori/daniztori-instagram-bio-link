@@ -711,3 +711,54 @@ body {
     color: var(--neon-blue);
     font-size: 1.2rem;
 }
+
+/* Footer Action Buttons */
+.footer-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.footer-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-muted);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-family: var(--font-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+}
+
+.footer-mini-btn:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.footer-mini-btn.instagram-mini:hover {
+    background: rgba(255, 23, 68, 0.15);
+    border-color: var(--neon-red);
+    box-shadow: 0 0 12px var(--neon-red-glow);
+}
+.footer-mini-btn.instagram-mini i {
+    color: var(--neon-red);
+    font-size: 0.95rem;
+}
+
+.footer-mini-btn.copy-mini:hover {
+    background: rgba(0, 229, 255, 0.15);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 12px var(--neon-blue-glow);
+}
+.footer-mini-btn.copy-mini i {
+    color: var(--neon-blue);
+    font-size: 0.9rem;
+}
