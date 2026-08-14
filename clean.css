@@ -36,8 +36,16 @@
     
     --radius-card: 22px;
     --radius-pill: 30px;
-    --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-bounce: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-bounce: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                         box-shadow 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                         background-color 0.25s ease,
+                         border-color 0.25s ease,
+                         color 0.25s ease;
 }
 
 /* --- Dark Mode (Night Ride) --- */
@@ -235,11 +243,16 @@ body.dark-mode .glow-backdrop {
     align-items: center;
     cursor: pointer;
     text-decoration: none;
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow: var(--shadow-main);
     transition: var(--transition-bounce);
     position: relative;
     overflow: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
 .header-icon-btn:hover {
@@ -705,10 +718,15 @@ body.dark-mode .warn-icon.high-beam-icon {
     border: 1px solid var(--border-card);
     border-radius: var(--radius-card);
     overflow: hidden;
+    -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     box-shadow: var(--shadow-main);
     transition: var(--transition);
     position: relative;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
 .yt-accordion-card:hover {
@@ -881,12 +899,24 @@ body.dark-mode .warn-icon.high-beam-icon {
     color: var(--brand-yt);
 }
 
-/* Expandable Drawer Content */
+/* Expandable Drawer Wrapper with GPU-accelerated CSS Grid interpolation */
+.yt-drawer-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: grid-template-rows;
+}
+
+.yt-accordion-card.open .yt-drawer-wrapper {
+    grid-template-rows: 1fr;
+}
+
 .yt-drawer-content {
-    max-height: 0;
-    opacity: 0;
+    min-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, padding 0.35s ease;
+    opacity: 0;
+    transform: translateZ(0);
+    transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), padding 0.35s ease;
     padding: 0 20px;
     display: flex;
     flex-direction: column;
@@ -894,7 +924,6 @@ body.dark-mode .warn-icon.high-beam-icon {
 }
 
 .yt-accordion-card.open .yt-drawer-content {
-    max-height: 450px;
     opacity: 1;
     padding: 0 20px 20px;
 }
@@ -1028,11 +1057,16 @@ body.dark-mode .warn-icon.high-beam-icon {
     align-items: center;
     text-decoration: none;
     color: var(--text-heading);
+    -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     box-shadow: var(--shadow-main);
     transition: var(--transition);
     position: relative;
     overflow: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
 .action-card:hover {

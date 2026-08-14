@@ -215,8 +215,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, 450);
 
-    // Continuous Frame Physics Loop
+    // Continuous Frame Physics Loop with Dirty-Checking Optimization (Zero-Waste CPU)
     let lastTime = performance.now();
+    let lastRenderedNeedleAngle = null;
+    let lastRenderedRpm = null;
+    let lastRenderedSpeed = null;
+    let lastRenderedGear = null;
+    let lastRenderedTrip = null;
 
     function physicsLoop(now) {
         const dt = Math.min((now - lastTime) / 1000, 0.1);
@@ -235,19 +240,23 @@ document.addEventListener('DOMContentLoaded', () => {
         // 1. Sweeping Needle Angle
         const clampedRPM = Math.max(0, Math.min(16000, currentRPM));
         const needleAngle = -135 + (clampedRPM / 16000) * 270;
-        if (tachoNeedleAssembly) {
+        if (tachoNeedleAssembly && (lastRenderedNeedleAngle === null || Math.abs(needleAngle - lastRenderedNeedleAngle) > 0.08)) {
             tachoNeedleAssembly.style.transform = `rotate(${needleAngle.toFixed(2)}deg)`;
+            lastRenderedNeedleAngle = needleAngle;
         }
 
         // 2. RPM Digital Text inside Dial
-        if (analogRpmVal) {
-            analogRpmVal.textContent = Math.round(clampedRPM).toLocaleString();
+        const roundedRPM = Math.round(clampedRPM);
+        if (analogRpmVal && roundedRPM !== lastRenderedRpm) {
+            analogRpmVal.textContent = roundedRPM.toLocaleString();
+            lastRenderedRpm = roundedRPM;
         }
 
         // 3. Digital Speed LCD number
         const displaySpeed = Math.round(currentSpeed);
-        if (speedNum) {
+        if (speedNum && displaySpeed !== lastRenderedSpeed) {
             speedNum.textContent = displaySpeed;
+            lastRenderedSpeed = displaySpeed;
         }
 
         // 4. Realistic Dynamic Gear Calculation
@@ -266,18 +275,20 @@ document.addEventListener('DOMContentLoaded', () => {
             calculatedGear = '6';
         }
 
-        if (gearDigit) {
-            gearDigit.textContent = calculatedGear;
-            gearDigit.style.color = calculatedGear === 'N' ? '#00ff88' : (calculatedGear === '6' ? '#ff1744' : '#00f0ff');
-        }
-
-        if (clusterNeutralLight) {
-            if (calculatedGear === 'N') {
-                clusterNeutralLight.style.opacity = '1';
-                clusterNeutralLight.style.textShadow = '0 0 8px #00e676';
-            } else {
-                clusterNeutralLight.style.opacity = '0.2';
-                clusterNeutralLight.style.textShadow = 'none';
+        if (calculatedGear !== lastRenderedGear) {
+            lastRenderedGear = calculatedGear;
+            if (gearDigit) {
+                gearDigit.textContent = calculatedGear;
+                gearDigit.style.color = calculatedGear === 'N' ? '#00ff88' : (calculatedGear === '6' ? '#ff1744' : '#00f0ff');
+            }
+            if (clusterNeutralLight) {
+                if (calculatedGear === 'N') {
+                    clusterNeutralLight.style.opacity = '1';
+                    clusterNeutralLight.style.textShadow = '0 0 8px #00e676';
+                } else {
+                    clusterNeutralLight.style.opacity = '0.2';
+                    clusterNeutralLight.style.textShadow = 'none';
+                }
             }
         }
 
@@ -288,8 +299,10 @@ document.addEventListener('DOMContentLoaded', () => {
             tripData['B'] += distanceCovered;
             tripData['ODO'] += distanceCovered;
 
-            if (clusterTripVal) {
-                clusterTripVal.textContent = tripData[currentTripMode].toFixed(1);
+            const formattedTrip = tripData[currentTripMode].toFixed(1);
+            if (clusterTripVal && formattedTrip !== lastRenderedTrip) {
+                clusterTripVal.textContent = formattedTrip;
+                lastRenderedTrip = formattedTrip;
             }
         }
 
