@@ -717,48 +717,71 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
 }
 
 .footer-mini-btn {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.05);
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(30, 30, 35, 0.7), rgba(15, 15, 20, 0.8));
     border: 1px solid rgba(255, 255, 255, 0.14);
-    color: var(--text-muted);
-    padding: 7px 16px;
-    border-radius: 20px;
-    font-size: 0.85rem;
+    color: var(--text-main);
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 0.88rem;
+    font-weight: 600;
     font-family: var(--font-text);
     text-decoration: none;
     cursor: pointer;
-    transition: var(--transition);
-    backdrop-filter: blur(5px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .footer-mini-btn:hover {
-    color: #fff;
-    transform: translateY(-2px);
+    transform: translateY(-3px) scale(1.03);
+    color: #ffffff;
+}
+
+.footer-mini-btn.instagram-mini {
+    border-color: rgba(255, 23, 68, 0.3);
 }
 
 .footer-mini-btn.instagram-mini:hover {
-    background: rgba(255, 23, 68, 0.15);
+    background: linear-gradient(135deg, rgba(255, 23, 68, 0.2), rgba(200, 10, 50, 0.3));
     border-color: var(--neon-red);
-    box-shadow: 0 0 12px var(--neon-red-glow);
+    box-shadow: 0 6px 20px rgba(255, 23, 68, 0.35), inset 0 0 8px rgba(255, 23, 68, 0.2);
 }
+
 .footer-mini-btn.instagram-mini i {
     color: var(--neon-red);
-    font-size: 0.95rem;
+    font-size: 1.05rem;
+    transition: transform 0.3s ease;
+}
+
+.footer-mini-btn.instagram-mini:hover i {
+    transform: rotate(-10deg) scale(1.15);
+}
+
+.footer-mini-btn.copy-mini {
+    border-color: rgba(0, 229, 255, 0.3);
 }
 
 .footer-mini-btn.copy-mini:hover {
-    background: rgba(0, 229, 255, 0.15);
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 150, 200, 0.3));
     border-color: var(--neon-blue);
-    box-shadow: 0 0 12px var(--neon-blue-glow);
+    box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), inset 0 0 8px rgba(0, 229, 255, 0.2);
 }
+
 .footer-mini-btn.copy-mini i {
     color: var(--neon-blue);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    transition: transform 0.3s ease;
+}
+
+.footer-mini-btn.copy-mini:hover i {
+    transform: scale(1.15);
 }
