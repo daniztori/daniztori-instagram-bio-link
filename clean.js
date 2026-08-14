@@ -127,12 +127,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function applyTheme(isDark) {
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (isDark) {
             document.body.classList.add('dark-mode');
+            document.documentElement.classList.add('dark-mode');
             if (themeIcon) themeIcon.className = 'fa-solid fa-moon';
+            if (metaTheme) metaTheme.setAttribute('content', '#08090d');
         } else {
             document.body.classList.remove('dark-mode');
+            document.documentElement.classList.remove('dark-mode');
             if (themeIcon) themeIcon.className = 'fa-solid fa-sun';
+            if (metaTheme) metaTheme.setAttribute('content', '#f0f3f8');
         }
     }
 

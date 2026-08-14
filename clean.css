@@ -41,7 +41,7 @@
 }
 
 /* --- Dark Mode (Night Ride) --- */
-body.dark-mode {
+:root.dark-mode, html.dark-mode, body.dark-mode {
     --bg-app: #08090d;
     --card-bg: rgba(18, 20, 29, 0.78);
     --card-hover: rgba(26, 29, 41, 0.95);
@@ -76,11 +76,22 @@ body.dark-mode {
     -webkit-tap-highlight-color: transparent;
 }
 
+html {
+    background-color: #f0f3f8;
+    min-height: 100%;
+    transition: background-color 0.4s ease;
+}
+
+html.dark-mode {
+    background-color: #08090d !important;
+}
+
 body {
     font-family: var(--font-fa);
-    background-color: var(--bg-app);
+    background-color: var(--bg-app) !important;
     color: var(--text-heading);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -89,6 +100,10 @@ body {
     overflow-x: hidden;
     position: relative;
     transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.dark-mode {
+    background-color: #08090d !important;
 }
 
 /* Ambient Lighting */
