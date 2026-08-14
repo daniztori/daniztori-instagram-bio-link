@@ -5,8 +5,8 @@
 /* --- Light Mode (Day Ride) --- */
 :root {
     --bg-app: #f0f3f8;
-    --card-bg: rgba(255, 255, 255, 0.88);
-    --card-hover: rgba(255, 255, 255, 0.98);
+    --card-bg: #ffffff;
+    --card-hover: #ffffff;
     --border-card: rgba(0, 0, 0, 0.08);
     --border-hover: rgba(0, 0, 0, 0.18);
     
@@ -27,8 +27,8 @@
     --lcd-text: #e2f1ff;
     --lcd-dim: #2a384c;
     
-    --shadow-main: 0 10px 30px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
-    --shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.12);
+    --shadow-main: 0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04);
+    --shadow-hover: 0 14px 32px rgba(15, 23, 42, 0.10);
     
     --font-fa: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-en: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
@@ -36,23 +36,21 @@
     
     --radius-card: 22px;
     --radius-pill: 30px;
-    --transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-bounce: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-                         box-shadow 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-                         background-color 0.25s ease,
-                         border-color 0.25s ease,
-                         color 0.25s ease;
+    --transition: background-color 0.22s ease,
+                  border-color 0.22s ease,
+                  color 0.22s ease,
+                  transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-bounce: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                         background-color 0.22s ease,
+                         border-color 0.22s ease,
+                         color 0.22s ease;
 }
 
 /* --- Dark Mode (Night Ride) --- */
 :root.dark-mode, html.dark-mode, body.dark-mode {
     --bg-app: #08090d;
-    --card-bg: rgba(18, 20, 29, 0.78);
-    --card-hover: rgba(26, 29, 41, 0.95);
+    --card-bg: #11141e;
+    --card-hover: #161a26;
     --border-card: rgba(255, 255, 255, 0.08);
     --border-hover: rgba(255, 255, 255, 0.25);
     
@@ -243,8 +241,6 @@ body.dark-mode .glow-backdrop {
     align-items: center;
     cursor: pointer;
     text-decoration: none;
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
     box-shadow: var(--shadow-main);
     transition: var(--transition-bounce);
     position: relative;
@@ -513,7 +509,6 @@ body.dark-mode .warn-icon.high-beam-icon {
     stroke: #ff1e42;
     stroke-width: 3.2;
     stroke-linecap: round;
-    filter: drop-shadow(0 0 6px rgba(255, 30, 66, 0.8));
 }
 
 .needle-cap {
@@ -718,8 +713,6 @@ body.dark-mode .warn-icon.high-beam-icon {
     border: 1px solid var(--border-card);
     border-radius: var(--radius-card);
     overflow: hidden;
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
     box-shadow: var(--shadow-main);
     transition: var(--transition);
     position: relative;
@@ -1057,8 +1050,6 @@ body.dark-mode .warn-icon.high-beam-icon {
     align-items: center;
     text-decoration: none;
     color: var(--text-heading);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
     box-shadow: var(--shadow-main);
     transition: var(--transition);
     position: relative;

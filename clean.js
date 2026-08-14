@@ -29,16 +29,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
-    // Luminous Lighting Ripple Effect on Click / Touch
+    // Luminous Lighting Ripple Effect on Click / Touch (Non-blocking zero-reflow)
     // ==========================================================================
     function createLuminousRipple(e, targetEl) {
-        const rect = targetEl.getBoundingClientRect();
         const ripple = document.createElement('span');
         ripple.classList.add('luminous-ripple');
 
-        const size = Math.max(rect.width, rect.height);
-        const x = (e.clientX || (e.touches && e.touches[0].clientX) || (rect.left + rect.width / 2)) - rect.left - size / 2;
-        const y = (e.clientY || (e.touches && e.touches[0].clientY) || (rect.top + rect.height / 2)) - rect.top - size / 2;
+        const width = targetEl.offsetWidth || 80;
+        const height = targetEl.offsetHeight || 40;
+        const size = Math.max(width, height);
+        
+        let x = width / 2 - size / 2;
+        let y = height / 2 - size / 2;
+        if (e && typeof e.offsetX === 'number' && e.offsetX > 0) {
+            x = e.offsetX - size / 2;
+            y = e.offsetY - size / 2;
+        }
 
         ripple.style.width = ripple.style.height = `${size}px`;
         ripple.style.left = `${x}px`;
@@ -67,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(() => {
             ripple.remove();
-        }, 600);
+        }, 500);
     }
 
     const clickElements = document.querySelectorAll('.action-card, .yt-trigger-btn, .drawer-channel-btn, .header-icon-btn, .cluster-rubber-btn, .engine-start-rubber-btn, .brand-avatar, .drawer-preview-box');
@@ -75,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.addEventListener('pointerdown', (e) => {
             triggerHaptic('light');
             createLuminousRipple(e, el);
-        });
+        }, { passive: true });
     });
 
     // ==========================================================================
@@ -146,15 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (clusterClockTime) clusterClockTime.textContent = getIranTime();
     }, 10000);
 
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            triggerHaptic('medium');
-            const willBeDark = !document.body.classList.contains('dark-mode');
-            applyTheme(willBeDark);
-            localStorage.setItem('daniz_clean_theme', willBeDark ? 'dark' : 'light');
-        });
-    }
-
     // ==========================================================================
     // Continuous Physics Simulation Engine (Realistic City Cruising + Visual Acceleration)
     // ==========================================================================
@@ -178,6 +175,26 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentSpeed = CRUISE_SPEED_BASE;
     let targetSpeed = CRUISE_SPEED_BASE;
     let isUserAccelerating = false;
+    let isPhysicsPaused = false;
+    let physicsPauseTimer = null;
+
+    function pausePhysicsTemporarily(ms = 400) {
+        isPhysicsPaused = true;
+        clearTimeout(physicsPauseTimer);
+        physicsPauseTimer = setTimeout(() => {
+            isPhysicsPaused = false;
+        }, ms);
+    }
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            triggerHaptic('medium');
+            pausePhysicsTemporarily(350);
+            const willBeDark = !document.body.classList.contains('dark-mode');
+            applyTheme(willBeDark);
+            localStorage.setItem('daniz_clean_theme', willBeDark ? 'dark' : 'light');
+        });
+    }
 
     // Trip Odometer State
     let tripData = {
@@ -226,6 +243,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function physicsLoop(now) {
         const dt = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
+
+        if (isPhysicsPaused) {
+            requestAnimationFrame(physicsLoop);
+            return;
+        }
 
         if (!isUserAccelerating) {
             const timeSec = now / 1000;
@@ -338,12 +360,10 @@ document.addEventListener('DOMContentLoaded', () => {
             isUserAccelerating = false;
         });
 
-        ['touchstart', 'pointerdown'].forEach(ev => {
-            btn.addEventListener(ev, () => {
-                triggerHaptic('medium');
-                triggerAcceleration(bSpeed, bRpm, 1600);
-            }, { passive: true });
-        });
+        btn.addEventListener('pointerdown', () => {
+            triggerHaptic('medium');
+            triggerAcceleration(bSpeed, bRpm, 1600);
+        }, { passive: true });
     });
 
     // ==========================================================================
@@ -355,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ytToggleBtn && ytAccordionCard) {
         ytToggleBtn.addEventListener('click', () => {
             triggerHaptic('medium');
+            pausePhysicsTemporarily(400);
             ytAccordionCard.classList.toggle('open');
         });
     }
