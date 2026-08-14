@@ -1,87 +1,32 @@
 /**
- * DanizTori Design System - Header Icon Action Deck, QR Modal, Universal Haptics & Luminous Click FX
+ * DanizTori Clean System - Pure Silent Browsing, Physical Haptic Engine & Luminous Touch Ripple FX
  */
 
 document.addEventListener('DOMContentLoaded', () => {
 
     // ==========================================================================
-    // Universal Mobile Haptic & Web Audio Engine (iOS & Android Supported)
+    // Physical Haptic Engine (Android Vibration API & iOS Safari Taptic Support)
+    // Completely silent - No annoying audio synth buzzes or beeps
     // ==========================================================================
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    let audioCtx;
+    const iosHapticSwitch = document.getElementById('iosHapticSwitch');
 
-    function initAudio() {
-        if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
-    // Universal Haptic Function for Android (navigator.vibrate) & iOS (Taptic Engine acoustic simulation)
     function triggerHaptic(type = 'light') {
-        // 1. Android Native Vibration API
+        // 1. Android & Standards-Compliant Mobile Vibration API
         if (navigator.vibrate) {
-            if (type === 'light') navigator.vibrate(10);
-            else if (type === 'medium') navigator.vibrate(20);
-            else if (type === 'heavy') navigator.vibrate([30, 20, 50]);
+            try {
+                if (type === 'light') navigator.vibrate(12);
+                else if (type === 'medium') navigator.vibrate(22);
+                else if (type === 'heavy') navigator.vibrate([25, 20, 40]);
+            } catch(e) {}
         }
 
-        // 2. iOS Taptic Engine & Physical Acoustic Resonance
-        try {
-            initAudio();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(type === 'heavy' ? 45 : 65, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.035);
-
-            const vol = type === 'heavy' ? 0.35 : (type === 'medium' ? 0.22 : 0.14);
-            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.035);
-        } catch(e) {}
+        // 2. iOS Safari Hardware Taptic Trigger (via native switch toggle)
+        if (iosHapticSwitch) {
+            try {
+                iosHapticSwitch.checked = !iosHapticSwitch.checked;
+            } catch(e) {}
+        }
     }
-
-    function playClick() {
-        triggerHaptic('light');
-        try {
-            initAudio();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(750, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(340, audioCtx.currentTime + 0.04);
-            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.04);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.04);
-        } catch(e) {}
-    }
-
-    function playRevEngine(intensity = 1.0) {
-        try {
-            initAudio();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            const baseFreq = 80 + intensity * 60;
-            osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
-            osc.frequency.linearRampToValueAtTime(baseFreq * 2.2, audioCtx.currentTime + 0.28);
-            gain.gain.setValueAtTime(0.08 * intensity, audioCtx.currentTime);
-            gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.38);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.38);
-        } catch(e) {}
-    }
-
-    document.body.addEventListener('pointerdown', () => initAudio(), { once: true });
 
     // ==========================================================================
     // Luminous Lighting Ripple Effect on Click / Touch
@@ -199,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
             triggerHaptic('medium');
-            playClick();
             const willBeDark = !document.body.classList.contains('dark-mode');
             applyTheme(willBeDark);
             localStorage.setItem('daniz_clean_theme', willBeDark ? 'dark' : 'light');
@@ -207,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
-    // Continuous Physics Simulation Engine (Realistic City Cruising + Button Revs)
+    // Continuous Physics Simulation Engine (Realistic City Cruising + Visual Acceleration)
     // ==========================================================================
     const tachoNeedleAssembly = document.getElementById('tachoNeedleAssembly');
     const analogRpmVal = document.getElementById('analogRpmVal');
@@ -242,7 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tripBtn) {
         tripBtn.addEventListener('click', () => {
             triggerHaptic('medium');
-            playClick();
             if (currentTripMode === 'A') currentTripMode = 'B';
             else if (currentTripMode === 'B') currentTripMode = 'ODO';
             else currentTripMode = 'A';
@@ -350,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     requestAnimationFrame(physicsLoop);
 
-    // Dynamic Hover / Touch on specific buttons with distinct speeds & RPMs
+    // Dynamic Visual Acceleration on Button Hover / Touch (Completely Silent)
     const interactiveButtons = document.querySelectorAll('[data-speed]');
     interactiveButtons.forEach(btn => {
         btn.addEventListener('mouseenter', () => {
@@ -360,9 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
             
             targetSpeed = bSpeed + (Math.random() * 8 - 4);
             targetRPM = bRpm + (Math.random() * 200 - 100);
-
-            const intensity = Math.min(1.0, (bSpeed - 50) / 200);
-            playRevEngine(intensity);
         });
 
         btn.addEventListener('mouseleave', () => {
@@ -371,7 +311,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         btn.addEventListener('touchstart', () => {
             triggerHaptic('light');
-            playClick();
         }, { passive: true });
     });
 
@@ -384,7 +323,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ytToggleBtn && ytAccordionCard) {
         ytToggleBtn.addEventListener('click', () => {
             triggerHaptic('medium');
-            playClick();
             ytAccordionCard.classList.toggle('open');
         });
     }
@@ -400,7 +338,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (qrModalBtn && qrModal) {
         qrModalBtn.addEventListener('click', () => {
             triggerHaptic('medium');
-            playClick();
             
             // Dynamic QR Generation for current page URL
             if (qrCodeImg) {
@@ -443,14 +380,12 @@ document.addEventListener('DOMContentLoaded', () => {
         ignitionTrigger.addEventListener('pointerdown', (e) => {
             e.preventDefault();
             triggerHaptic('heavy');
-            playClick();
             tapCount++;
 
             clearTimeout(tapTimeout);
 
             if (tapCount >= 3) {
                 triggerHaptic('heavy');
-                playRevEngine(1.2);
                 if (gameInstance) gameInstance.open();
                 tapCount = 0;
             } else {
@@ -489,7 +424,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (copyShareBtn) {
         copyShareBtn.addEventListener('click', () => {
             triggerHaptic('medium');
-            playClick();
             const shareUrl = window.location.href;
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(shareUrl).then(() => showToast()).catch(() => fallbackCopy(shareUrl));
