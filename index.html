@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DanizTori</title>
+    <title>DanizTori (@daniztori) | بیو لینک رسمی</title>
     
-    <!-- Meta SEO -->
-    <meta name="description" content="لینک دسترسی های سریع شبکه های اجتماعی دنیزطوری">
+    <!-- Meta SEO & Social Sharing -->
+    <meta name="description" content="صفحه لینک‌های بیو اینستاگرام DanizTori (@daniztori) - دسترسی سریع به اینستاگرام، یوتیوب، تلگرام و تعرفه تبلیغات">
+    <meta property="og:title" content="DanizTori (@daniztori) | بیو لینک رسمی">
+    <meta property="og:description" content="زندگی روی دو چرخ 🏍️ | هیجان، سرعت و جاده‌های بی‌پایان">
+    <meta property="og:image" content="https://raw.githubusercontent.com/masoumasoud/daniztori-instagram-bio-link/main/avatar.png">
+    <meta property="og:url" content="https://masoumasoud.github.io/daniztori-instagram-bio-link/">
+    <meta property="og:type" content="website">
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -35,8 +40,13 @@
         
         <!-- Header Profile -->
         <header class="profile-header">
-            <h1 class="profile-title" dir="ltr" style="font-family: 'Racing Sans One', cursive; font-size: 3.5rem; letter-spacing: 2px;">DanizTori <i class="fa-solid fa-motorcycle accent-icon" style="margin-left: 10px;"></i></h1>
-            <p class="profile-handle" dir="ltr" style="color: #ff1744; font-weight: bold; font-size: 1.2rem; margin-top: -10px; margin-bottom: 8px;">@daniztori</p>
+            <div class="avatar-container">
+                <img src="avatar.png" alt="DanizTori Avatar" class="profile-avatar">
+            </div>
+            <h1 class="profile-title" dir="ltr" style="font-family: 'Racing Sans One', cursive; font-size: 3.2rem; letter-spacing: 2px;">
+                DanizTori <i class="fa-solid fa-circle-check verified-badge" title="صفحه رسمی"></i>
+            </h1>
+            <p class="profile-handle" dir="ltr" style="color: #ff1744; font-weight: bold; font-size: 1.2rem; margin-top: -5px; margin-bottom: 8px;">@daniztori</p>
             <p class="profile-bio">زندگی روی دو چرخ 🏍️ | هیجان، سرعت و جاده‌های بی‌پایان</p>
         </header>
 
@@ -64,7 +74,6 @@
                     
                     <!-- Ticks -->
                     <g class="ticks" stroke="#666" stroke-width="2">
-                        <!-- Ticks generated in JS for precision, or approximated here -->
                         <line x1="20" y1="160" x2="30" y2="155" />
                         <line x1="10" y1="100" x2="20" y2="100" />
                         <line x1="50" y1="25" x2="55" y2="35" />
@@ -150,6 +159,15 @@
                 <div class="switch-indicator red"></div>
             </a>
 
+            <button id="copyShareBtn" class="switch-btn horn" style="border: 1px dashed var(--metal-light); background: rgba(30,30,30,0.8); width: 100%; cursor: pointer;">
+                <div class="switch-icon"><i class="fa-solid fa-share-nodes"></i></div>
+                <div class="switch-text" style="text-align: right;">
+                    <span class="title">کپی لینک این صفحه</span>
+                    <span class="subtitle">اشتراک‌گذاری سریع آدرس بیو با دیگران</span>
+                </div>
+                <div class="switch-indicator blue"></div>
+            </button>
+
         </section>
 
         <!-- Footer -->
@@ -158,6 +176,11 @@
         </footer>
 
     </main>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast-notification">
+        <i class="fa-solid fa-circle-check"></i> لینک صفحه با موفقیت کپی شد!
+    </div>
 
     <script src="app.js"></script>
 </body>
