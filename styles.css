@@ -87,38 +87,6 @@ body {
     margin-bottom: 25px;
 }
 
-.avatar-container {
-    width: 110px;
-    height: 110px;
-    margin: 0 auto 15px;
-    border-radius: 50%;
-    padding: 3px;
-    background: linear-gradient(135deg, var(--neon-red), var(--neon-blue));
-    box-shadow: 0 0 25px rgba(255, 23, 68, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.5);
-    transition: var(--transition);
-}
-
-.avatar-container:hover {
-    transform: scale(1.05) rotate(3deg);
-    box-shadow: 0 0 35px rgba(255, 23, 68, 0.7), inset 0 0 15px rgba(0, 229, 255, 0.8);
-}
-
-.profile-avatar {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid var(--bg-dark);
-}
-
-.verified-badge {
-    color: #00e5ff;
-    font-size: 1.4rem;
-    margin-left: 6px;
-    vertical-align: middle;
-    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.7));
-}
-
 .profile-title {
     font-family: var(--font-num);
     font-size: 2.8rem;
@@ -128,19 +96,59 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
-.accent-icon {
+.profile-handle-tag {
+    font-family: var(--font-text);
+    font-size: 1.15rem;
     color: var(--neon-red);
-    font-size: 2rem;
-    text-shadow: 0 0 15px var(--neon-red-glow);
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-shadow: 0 0 10px var(--neon-red-glow);
 }
 
 .profile-bio {
     font-size: 0.95rem;
     color: var(--text-muted);
     letter-spacing: 1px;
+}
+
+.header-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.mini-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-family: var(--font-text);
+    cursor: pointer;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+}
+
+.mini-copy-btn:hover {
+    color: #fff;
+    background: rgba(0, 229, 255, 0.15);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 12px var(--neon-blue-glow);
+    transform: translateY(-2px);
+}
+
+.mini-copy-btn i {
+    font-size: 0.85rem;
+    color: var(--neon-blue);
 }
 
 /* Speedometer Central Hub */
