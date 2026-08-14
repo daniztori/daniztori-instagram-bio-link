@@ -428,7 +428,19 @@ body.dark-mode .theme-icon-btn i {
     text-shadow: 0 0 12px #00e676;
 }
 
-.warn-icon.high-beam-icon { color: #0088cc; opacity: 0.25; }
+.warn-icon.high-beam-icon {
+    color: #0088cc;
+    opacity: 0.25;
+    transition: all 0.3s ease;
+}
+
+html.dark-mode .warn-icon.high-beam-icon,
+body.dark-mode .warn-icon.high-beam-icon {
+    color: #00aaff !important;
+    opacity: 1 !important;
+    text-shadow: 0 0 10px #00aaff, 0 0 20px rgba(0, 170, 255, 0.7) !important;
+}
+
 .warn-icon.fi-warning { color: #ff9100; opacity: 0.25; }
 
 .warn-icon.neutral-indicator {

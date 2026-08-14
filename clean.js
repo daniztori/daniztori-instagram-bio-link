@@ -298,25 +298,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
     requestAnimationFrame(physicsLoop);
 
-    // Dynamic Visual Acceleration on Button Hover / Touch (Completely Silent)
+    // Dynamic Visual Acceleration on Button Hover / Touch (Auto-recovering to calm cruise)
+    let revTimeout = null;
+
+    function triggerAcceleration(speed, rpm, duration = 1600) {
+        isUserAccelerating = true;
+        targetSpeed = speed + (Math.random() * 8 - 4);
+        targetRPM = rpm + (Math.random() * 200 - 100);
+
+        clearTimeout(revTimeout);
+        revTimeout = setTimeout(() => {
+            isUserAccelerating = false;
+        }, duration);
+    }
+
     const interactiveButtons = document.querySelectorAll('[data-speed]');
     interactiveButtons.forEach(btn => {
+        const bSpeed = parseFloat(btn.getAttribute('data-speed')) || 240;
+        const bRpm = parseFloat(btn.getAttribute('data-rpm')) || 13500;
+
         btn.addEventListener('mouseenter', () => {
-            isUserAccelerating = true;
-            const bSpeed = parseFloat(btn.getAttribute('data-speed')) || 240;
-            const bRpm = parseFloat(btn.getAttribute('data-rpm')) || 13500;
-            
-            targetSpeed = bSpeed + (Math.random() * 8 - 4);
-            targetRPM = bRpm + (Math.random() * 200 - 100);
+            triggerAcceleration(bSpeed, bRpm, 2500);
         });
 
         btn.addEventListener('mouseleave', () => {
             isUserAccelerating = false;
         });
 
-        btn.addEventListener('touchstart', () => {
-            triggerHaptic('light');
-        }, { passive: true });
+        ['touchstart', 'pointerdown'].forEach(ev => {
+            btn.addEventListener(ev, () => {
+                triggerHaptic('medium');
+                triggerAcceleration(bSpeed, bRpm, 1600);
+            }, { passive: true });
+        });
     });
 
     // ==========================================================================
