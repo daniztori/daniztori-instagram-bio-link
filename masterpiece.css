@@ -1,0 +1,749 @@
+/* ==========================================================================
+   DanizTori Masterpiece - "The Journey OS" Design System
+   Award-winning bespoke aesthetic tailored for Motorcycle Lifestyle & Vlogging
+   ========================================================================== */
+
+:root {
+    --bg-dark: #070709;
+    --card-surface: rgba(18, 18, 24, 0.72);
+    --card-hover: rgba(28, 28, 38, 0.88);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-highlight: rgba(255, 255, 255, 0.22);
+    
+    --text-pure: #ffffff;
+    --text-dim: #a1a1aa;
+    --text-ghost: #52525b;
+    
+    --neon-ruby: #ff2a55;
+    --neon-ruby-glow: rgba(255, 42, 85, 0.45);
+    --neon-cyan: #00e5ff;
+    --neon-cyan-glow: rgba(0, 229, 255, 0.45);
+    --neon-amber: #ffb300;
+    
+    --font-ui: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-brand: 'Outfit', 'Vazirmatn', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-dark);
+    color: var(--text-pure);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 16px 40px;
+    direction: rtl;
+    overflow-x: hidden;
+    position: relative;
+    user-select: none;
+}
+
+/* ==========================================================================
+   The Infinite Road & Headlight Beam Layer (Dynamic Atmosphere)
+   ========================================================================== */
+.road-perspective-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -3;
+    perspective: 500px;
+    pointer-events: none;
+}
+
+.road-grid-plane {
+    position: absolute;
+    bottom: -10%;
+    left: -50%;
+    width: 200%;
+    height: 90%;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 40px;
+    transform: rotateX(75deg);
+    mask-image: linear-gradient(to top, rgba(0,0,0,1) 10%, transparent 80%);
+    animation: road-flow 4s linear infinite;
+}
+
+@keyframes road-flow {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 80px; }
+}
+
+/* Headlight Cone Beam FX (Interactive Toggle) */
+.headlight-beam {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90vw;
+    max-width: 650px;
+    height: 85vh;
+    background: radial-gradient(ellipse at top, rgba(0, 229, 255, 0.08) 0%, rgba(255, 42, 85, 0.04) 45%, transparent 70%);
+    filter: blur(40px);
+    z-index: -2;
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+body.beam-high .headlight-beam {
+    background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.22) 0%, rgba(0, 229, 255, 0.15) 45%, transparent 75%);
+    filter: blur(30px);
+}
+
+/* ==========================================================================
+   Masterpiece Layout Container
+   ========================================================================== */
+.stage-wrapper {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+    gap: 18px;
+}
+
+/* Top Tactile HUD Bar */
+.top-hud-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+    margin-bottom: 5px;
+}
+
+.hud-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+}
+
+.live-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--neon-ruby);
+    box-shadow: 0 0 10px var(--neon-ruby);
+    animation: beacon 2s infinite ease-in-out;
+}
+
+@keyframes beacon {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.5; }
+}
+
+.hud-beam-switch {
+    background: transparent;
+    border: none;
+    color: var(--text-ghost);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 4px 8px;
+    border-radius: 20px;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hud-beam-switch:hover, body.beam-high .hud-beam-switch {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+/* Linear RPM Bar (Interactive & Dynamic) */
+.linear-rpm-meter {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.rpm-bar-fill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 25%;
+    background: linear-gradient(to left, var(--neon-ruby), var(--neon-cyan));
+    box-shadow: 0 0 12px var(--neon-ruby-glow);
+    transition: width 0.4s var(--ease-out);
+}
+
+/* Header Identity */
+.creator-identity-block {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.creator-logo-text {
+    font-family: var(--font-brand);
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(180deg, #ffffff 40%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.1;
+}
+
+.verified-dot {
+    display: inline-flex;
+    font-size: 1.2rem;
+    color: var(--neon-cyan);
+    -webkit-text-fill-color: var(--neon-cyan);
+    filter: drop-shadow(0 0 10px var(--neon-cyan-glow));
+}
+
+.creator-motto {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.secret-moto-glyph {
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.25s var(--ease-out);
+    user-select: none;
+}
+
+.secret-moto-glyph:hover {
+    transform: scale(1.3) rotate(-12deg);
+    filter: drop-shadow(0 0 8px var(--neon-ruby-glow));
+}
+
+.secret-moto-glyph:active {
+    transform: scale(0.9) rotate(15deg);
+}
+
+/* ==========================================================================
+   YouTube Cinema Live Card (Masterpiece Showcase)
+   ========================================================================== */
+.cinema-showcase-wrapper {
+    width: 100%;
+}
+
+.cinema-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text-pure);
+    backdrop-filter: blur(20px);
+    transition: transform 0.4s var(--ease-out), border-color 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.cinema-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    border-color: var(--border-highlight);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 42, 85, 0.2);
+}
+
+.cinema-visor-screen {
+    position: relative;
+    width: 100%;
+    height: 195px;
+    overflow: hidden;
+    background: #0d0d12;
+}
+
+.cinema-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-out);
+}
+
+.cinema-card:hover .cinema-thumb {
+    transform: scale(1.06);
+}
+
+.cinema-visor-reflection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 40%, rgba(7, 7, 9, 0.9) 100%);
+    pointer-events: none;
+}
+
+.cinema-tag-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255, 42, 85, 0.92);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px var(--neon-ruby-glow);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cinema-play-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(18, 18, 24, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.15rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6), 0 0 20px rgba(255, 42, 85, 0.4);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.cinema-card:hover .cinema-play-hub {
+    transform: translate(-50%, -50%) scale(1.15);
+    background: var(--neon-ruby);
+    border-color: var(--neon-ruby);
+    box-shadow: 0 0 30px var(--neon-ruby);
+}
+
+.cinema-info-panel {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cinema-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+}
+
+.channel-stamp {
+    color: var(--neon-ruby);
+    font-weight: 700;
+}
+
+.cinema-video-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--text-pure);
+}
+
+/* ==========================================================================
+   Tactile Action Cards (Telegram & Collab)
+   ========================================================================== */
+.tactile-actions-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tactile-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--text-pure);
+    backdrop-filter: blur(20px);
+    transition: transform 0.3s var(--ease-out), border-color 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.tactile-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    background: var(--card-hover);
+    border-color: var(--border-highlight);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-left-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.tactile-icon-capsule {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    transition: transform 0.3s var(--ease-out);
+}
+
+.telegram-capsule {
+    background: rgba(0, 229, 255, 0.12);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+}
+
+.collab-capsule {
+    background: rgba(0, 230, 118, 0.12);
+    border: 1px solid rgba(0, 230, 118, 0.25);
+    color: var(--neon-green);
+    box-shadow: 0 0 15px rgba(0, 230, 118, 0.15);
+}
+
+.tactile-card:hover .tactile-icon-capsule {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.tactile-label-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.tactile-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-ghost);
+    letter-spacing: 0.5px;
+}
+
+.tactile-heading {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.tactile-arrow-indicator {
+    font-size: 0.95rem;
+    color: var(--text-ghost);
+    transition: transform 0.3s var(--ease-out), color 0.3s ease;
+}
+
+.tactile-card:hover .tactile-arrow-indicator {
+    color: #fff;
+    transform: translateX(-5px);
+}
+
+/* ==========================================================================
+   Masterpiece Footer
+   ========================================================================== */
+.masterpiece-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.footer-road-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    padding: 7px 22px;
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+}
+
+.footer-subtle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-size: 0.84rem;
+    font-family: var(--font-ui);
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.footer-subtle-btn:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.footer-subtle-btn[title*="اینستاگرام"]:hover i {
+    color: var(--neon-ruby);
+}
+
+.footer-subtle-btn#copyShareBtn:hover i {
+    color: var(--neon-cyan);
+}
+
+.footer-dot-sep {
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 0.65rem;
+}
+
+.road-motto {
+    font-size: 0.76rem;
+    color: var(--text-ghost);
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Secret Easter Egg Road Rider Arcade Modal
+   ========================================================================== */
+.game-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(18px);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.game-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.game-chassis {
+    width: 326px;
+    background: #0f0f14;
+    border: 1px solid var(--neon-ruby);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 35px var(--neon-ruby-glow);
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.92);
+    transition: transform 0.35s var(--ease-out);
+}
+
+.game-modal.active .game-chassis {
+    transform: scale(1);
+}
+
+.game-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    font-weight: 800;
+}
+
+.arcade-exit-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.arcade-exit-btn:hover {
+    color: #fff;
+}
+
+.game-arena {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 10px auto 0;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background: #070709;
+}
+
+.game-overlay-ui, .game-start-ui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(15, 15, 20, 0.95);
+    padding: 20px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border-highlight);
+    width: 86%;
+    z-index: 30;
+    display: none;
+}
+
+.game-overlay-ui.show, .game-start-ui.show {
+    display: block;
+}
+
+.game-overlay-ui h3, .game-start-ui h3 {
+    color: var(--neon-ruby);
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.game-overlay-ui p, .game-start-ui p {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.game-action-btn {
+    background: var(--neon-ruby);
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--neon-ruby-glow);
+    transition: var(--transition);
+}
+
+.game-action-btn:hover {
+    transform: scale(1.05);
+}
+
+.arcade-touch-deck {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px 16px;
+    gap: 8px;
+    direction: ltr;
+}
+
+.deck-btn {
+    flex: 1;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-subtle);
+    color: #fff;
+    font-size: 1.05rem;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.deck-btn:active {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(0.96);
+}
+
+.deck-btn.deck-nitro {
+    flex: 1.4;
+    background: rgba(0, 229, 255, 0.15);
+    border-color: rgba(0, 229, 255, 0.35);
+    color: var(--neon-cyan);
+    gap: 6px;
+    font-size: 0.88rem;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+}
+
+.deck-btn.deck-nitro:active {
+    background: rgba(0, 229, 255, 0.35);
+}
+
+/* Toast */
+.toast-notification {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(20, 20, 26, 0.95);
+    border: 1px solid var(--neon-cyan);
+    color: #fff;
+    padding: 9px 24px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-family: var(--font-ui);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px var(--neon-cyan-glow);
+    z-index: 99999;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(12px);
+}
+
+.toast-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast-notification i {
+    color: var(--neon-cyan);
+}
