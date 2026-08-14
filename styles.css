@@ -330,9 +330,12 @@ body {
 
 /* Footer */
 .footer {
-    margin-top: 40px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    margin-top: 35px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
 /* Game Display inside Speedometer */
@@ -712,76 +715,68 @@ body {
     font-size: 1.2rem;
 }
 
-/* Footer Action Buttons */
-.footer-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
-}
-
-.footer-mini-btn {
+/* Footer Action Bar & Tagline */
+.footer-bottom-bar {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, rgba(30, 30, 35, 0.7), rgba(15, 15, 20, 0.8));
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: var(--text-main);
-    padding: 8px 18px;
-    border-radius: 25px;
-    font-size: 0.88rem;
-    font-weight: 600;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 18px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.footer-subtle-link {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.8rem;
     font-family: var(--font-text);
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
 }
 
-.footer-mini-btn:hover {
-    transform: translateY(-3px) scale(1.03);
+.footer-subtle-link:hover {
     color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
 }
 
-.footer-mini-btn.instagram-mini {
-    border-color: rgba(255, 23, 68, 0.3);
+.footer-subtle-link i {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    transition: all 0.25s ease;
 }
 
-.footer-mini-btn.instagram-mini:hover {
-    background: linear-gradient(135deg, rgba(255, 23, 68, 0.2), rgba(200, 10, 50, 0.3));
-    border-color: var(--neon-red);
-    box-shadow: 0 6px 20px rgba(255, 23, 68, 0.35), inset 0 0 8px rgba(255, 23, 68, 0.2);
-}
-
-.footer-mini-btn.instagram-mini i {
-    color: var(--neon-red);
-    font-size: 1.05rem;
-    transition: transform 0.3s ease;
-}
-
-.footer-mini-btn.instagram-mini:hover i {
-    transform: rotate(-10deg) scale(1.15);
-}
-
-.footer-mini-btn.copy-mini {
-    border-color: rgba(0, 229, 255, 0.3);
-}
-
-.footer-mini-btn.copy-mini:hover {
-    background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 150, 200, 0.3));
-    border-color: var(--neon-blue);
-    box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), inset 0 0 8px rgba(0, 229, 255, 0.2);
-}
-
-.footer-mini-btn.copy-mini i {
+.footer-subtle-link:hover i {
+    opacity: 1;
     color: var(--neon-blue);
-    font-size: 0.95rem;
-    transition: transform 0.3s ease;
 }
 
-.footer-mini-btn.copy-mini:hover i {
-    transform: scale(1.15);
+.footer-subtle-link[title*="اینستاگرام"]:hover i {
+    color: var(--neon-red);
+}
+
+.footer-divider {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.7rem;
+}
+
+.footer-tagline {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+.footer-tagline i {
+    font-size: 0.75rem;
+    margin-left: 4px;
+    color: var(--neon-red);
+    opacity: 0.6;
 }
