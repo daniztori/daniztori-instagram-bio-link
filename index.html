@@ -3,15 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DanizTori (@daniztori) | بیو لینک رسمی</title>
-    
-    <!-- Meta SEO & Social Sharing -->
-    <meta name="description" content="صفحه لینک‌های بیو اینستاگرام DanizTori (@daniztori) - دسترسی سریع به اینستاگرام، یوتیوب و تلگرام">
-    <meta property="og:title" content="DanizTori (@daniztori) | بیو لینک رسمی">
-    <meta property="og:description" content="زندگی روی دو چرخ 🏍️ | هیجان، سرعت و جاده‌های بی‌پایان">
-    <meta property="og:image" content="https://raw.githubusercontent.com/masoumasoud/daniztori-instagram-bio-link/main/favicon.png">
-    <meta property="og:url" content="https://masoumasoud.github.io/daniztori-instagram-bio-link/">
-    <meta property="og:type" content="website">
+    <title>DanizTori | Bento Grid Bio Link</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
@@ -19,7 +11,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Lalezar&family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&family=Lalezar&family=Racing+Sans+One&display=swap" rel="stylesheet">
     
     <!-- FontAwesome 6 CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -27,124 +19,88 @@
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-bento">
 
-    <!-- Ambient Engine Sound -->
-    <audio id="engineSound" src="https://actions.google.com/sounds/v1/transportation/motorcycle_start_and_idle.ogg" preload="auto"></audio>
-    <audio id="revSound" src="https://actions.google.com/sounds/v1/transportation/motorcycle_pass_by.ogg" preload="auto"></audio>
+    <!-- Top Floating Switcher Bar -->
+    <aside class="theme-switcher-bar">
+        <span class="switcher-label"><i class="fa-solid fa-palette"></i> انتخاب مدل:</span>
+        <a href="index.html" class="switcher-tab active"><i class="fa-solid fa-table-cells-large"></i> Bento Grid</a>
+        <a href="cockpit.html" class="switcher-tab"><i class="fa-solid fa-gauge-high"></i> کاکپیت دیجیتال</a>
+        <a href="story.html" class="switcher-tab"><i class="fa-solid fa-circle-play"></i> استوری و ولاگ</a>
+    </aside>
 
     <div class="carbon-bg"></div>
     <div class="vignette"></div>
 
-    <main class="dashboard-container">
+    <main class="dashboard-container bento-layout">
         
         <!-- Header Profile -->
         <header class="profile-header">
             <h1 class="profile-title" dir="ltr" style="font-family: 'Racing Sans One', cursive; font-size: 3.2rem; letter-spacing: 2px;">
-                DanizTori <i class="fa-solid fa-motorcycle accent-icon" style="margin-left: 10px;"></i>
+                DanizTori <i class="fa-solid fa-circle-check verified-badge" title="تایید شده"></i>
             </h1>
             <p class="profile-bio">زندگی روی دو چرخ 🏍️ | هیجان، سرعت و جاده‌های بی‌پایان</p>
         </header>
 
-        <!-- Speedometer Section (Central Hub) -->
-        <section class="speedometer-wrapper">
-            <div class="speedometer-inner">
-                <!-- SVG Speedometer Design -->
-                <svg class="speed-dial" viewBox="0 0 200 200">
-                    <defs>
-                        <linearGradient id="gradRed" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" style="stop-color:#333;stop-opacity:1" />
-                            <stop offset="70%" style="stop-color:#333;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#ff1744;stop-opacity:1" />
-                        </linearGradient>
-                    </defs>
-                    
-                    <!-- Outer Ring -->
-                    <circle cx="100" cy="100" r="95" fill="none" stroke="#222" stroke-width="10"/>
-                    
-                    <!-- Track -->
-                    <path d="M 30,170 A 90,90 0 1,1 170,170" fill="none" stroke="url(#gradRed)" stroke-width="8" stroke-linecap="round"/>
-                    
-                    <!-- RPM Progress (Dynamic) -->
-                    <path id="rpmPath" d="M 30,170 A 90,90 0 1,1 170,170" fill="none" stroke="#ff1744" stroke-width="8" stroke-linecap="round" stroke-dasharray="415" stroke-dashoffset="415"/>
-                    
-                    <!-- Ticks -->
-                    <g class="ticks" stroke="#666" stroke-width="2">
-                        <line x1="20" y1="160" x2="30" y2="155" />
-                        <line x1="10" y1="100" x2="20" y2="100" />
-                        <line x1="50" y1="25" x2="55" y2="35" />
-                        <line x1="100" y1="10" x2="100" y2="20" />
-                        <line x1="150" y1="25" x2="145" y2="35" />
-                        <line x1="190" y1="100" x2="180" y2="100" />
-                        <line x1="180" y1="160" x2="170" y2="155" stroke="#ff1744" stroke-width="3"/>
-                    </g>
-                </svg>
-
-                <div class="speed-data">
-                    <div class="speed-value" id="speedValue">0</div>
-                    <div class="speed-unit">km/h</div>
-                </div>
-
-                <div class="gear-indicator">
-                    <span id="gearValue">N</span>
-                </div>
-
-                <!-- Ignition Key (Secret Game Button) -->
-                <div class="ignition-key" id="ignitionKey" title="استارت (بازی مخفی)">
-                    <i class="fa-solid fa-key"></i>
-                </div>
-            </div>
-
-            <!-- Game Overlay (Hidden by default, shown inside speedometer area) -->
-            <div class="game-display" id="gameDisplay">
-                <canvas id="gameCanvas" width="300" height="300"></canvas>
-                <div class="game-controls-ui" id="gameControlsUI">
-                    <button id="leftBtn" class="game-btn"><i class="fa-solid fa-arrow-left"></i></button>
-                    <button id="rightBtn" class="game-btn"><i class="fa-solid fa-arrow-right"></i></button>
-                </div>
-                <div class="game-overlay-ui" id="gameOverUI">
-                    <h3>تصادف کردی!</h3>
-                    <p>امتیاز: <span id="finalScore">0</span></p>
-                    <button id="restartBtn">دوباره</button>
-                    <button id="exitGameBtn2" class="exit-btn">خروج</button>
-                </div>
-                <div class="game-start-ui" id="gameStartUI">
-                    <p>با دکمه‌های چپ و راست جاخالی بده!</p>
-                    <button id="playBtn">شروع بازی</button>
-                    <button id="exitGameBtn1" class="exit-btn">خروج</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Links Section (Switchgears) -->
-        <section class="switchgear-container">
+        <!-- Bento Grid Container -->
+        <section class="bento-grid">
             
-            <a href="https://www.youtube.com/@Daniztori" target="_blank" class="switch-btn engine-start" data-rpm="160" data-gear="4">
-                <div class="switch-icon"><i class="fa-brands fa-youtube"></i></div>
-                <div class="switch-text">
-                    <span class="title">کانال یوتیوب</span>
-                    <span class="subtitle">@Daniztori | ویدیوها و ولاگ‌های دیدنی</span>
+            <!-- Box 1: YouTube Featured Vlog (Hero Card) -->
+            <a href="https://www.youtube.com/@Daniztori" target="_blank" class="bento-card bento-hero youtube-bento">
+                <div class="bento-bg" style="background-image: url('vlog_cover.jpg');"></div>
+                <div class="bento-overlay"></div>
+                <div class="bento-badge red-badge"><i class="fa-brands fa-youtube"></i> یوتیوب</div>
+                <div class="bento-play-icon"><i class="fa-solid fa-play"></i></div>
+                <div class="bento-bottom-info">
+                    <span class="bento-tag">🔥 آخرین ویدیو و ولاگ</span>
+                    <h3>کانال یوتیوب DanizTori</h3>
+                    <p>مشاهده تست سرعت، آموزش و ولاگ‌های موتورسواری</p>
                 </div>
-                <div class="switch-indicator red"></div>
             </a>
 
-            <a href="https://t.me/daniztori" target="_blank" class="switch-btn high-beam" data-rpm="220" data-gear="5">
-                <div class="switch-icon"><i class="fa-brands fa-telegram"></i></div>
-                <div class="switch-text">
-                    <span class="title">کانال تلگرام</span>
-                    <span class="subtitle">@daniztori | اخبار و مطالب روزانه</span>
+            <!-- Box 2: Telegram Channel (Square Card) -->
+            <a href="https://t.me/daniztori" target="_blank" class="bento-card bento-item telegram-bento">
+                <div class="bento-icon-wrapper blue-glow">
+                    <i class="fa-brands fa-telegram"></i>
                 </div>
-                <div class="switch-indicator blue"></div>
+                <div class="bento-item-text">
+                    <span class="bento-tag">📢 کانال تلگرام</span>
+                    <h3>اخبار و روزمرگی</h3>
+                    <p>ویدیوها، تصاویر و گپ‌های روزانه</p>
+                </div>
+                <div class="bento-arrow"><i class="fa-solid fa-arrow-left"></i></div>
             </a>
 
-            <a href="https://t.me/daniztori?direct" target="_blank" class="switch-btn horn" data-rpm="280" data-gear="6">
-                <div class="switch-icon"><i class="fa-solid fa-handshake"></i></div>
-                <div class="switch-text">
-                    <span class="title">همکاری و تبلیغات</span>
-                    <span class="subtitle">ارسال پیام در تلگرام جهت شروع همکاری</span>
+            <!-- Box 3: Collaboration & Ads (Square Card) -->
+            <a href="https://t.me/daniztori?direct" target="_blank" class="bento-card bento-item collab-bento">
+                <div class="bento-icon-wrapper green-glow">
+                    <i class="fa-solid fa-handshake"></i>
                 </div>
-                <div class="switch-indicator green"></div>
+                <div class="bento-item-text">
+                    <span class="bento-tag">🤝 ارتباط مستقیم</span>
+                    <h3>همکاری و تبلیغات</h3>
+                    <p>پیام در تلگرام جهت شروع همکاری</p>
+                </div>
+                <div class="bento-arrow"><i class="fa-solid fa-arrow-left"></i></div>
             </a>
+
+            <!-- Box 4: Interactive Speedometer & Secret Game Widget -->
+            <div class="bento-card bento-widget ride-widget">
+                <div class="widget-header">
+                    <div class="widget-title"><i class="fa-solid fa-gauge-high"></i> سرعت‌سنج زنده</div>
+                    <div class="ignition-key" id="ignitionKey" title="استارت (بازی مخفی - ۳ کلیک)">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                </div>
+                
+                <div class="widget-gauge-area">
+                    <div class="widget-speed-num" id="speedValue">0</div>
+                    <div class="widget-speed-unit">KM/H</div>
+                    <div class="widget-gear" id="gearValue">N</div>
+                </div>
+
+                <p class="widget-tip"><i class="fa-solid fa-gamepad"></i> ۳ بار روی کلید سوییچ کلیک کن برای بازی!</p>
+            </div>
 
         </section>
 
@@ -164,6 +120,29 @@
             <p class="footer-tagline"><i class="fa-solid fa-wrench"></i> طراحی شده برای جاده‌های بی‌پایان</p>
         </footer>
 
+        <!-- Modal Game Overlay -->
+        <div class="game-modal" id="gameDisplay">
+            <div class="game-modal-content">
+                <canvas id="gameCanvas" width="300" height="300"></canvas>
+                <div class="game-controls-ui" id="gameControlsUI">
+                    <button id="leftBtn" class="game-btn"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button id="nitroBtn" class="game-btn nitro-btn"><i class="fa-solid fa-bolt"></i></button>
+                    <button id="rightBtn" class="game-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="game-overlay-ui" id="gameOverUI">
+                    <h3>تصادف کردی! 💥</h3>
+                    <p>امتیاز: <span id="finalScore">0</span> | رکورد: <span id="highScoreVal">0</span></p>
+                    <button id="restartBtn">دوباره</button>
+                    <button id="exitGameBtn2" class="exit-btn">خروج</button>
+                </div>
+                <div class="game-start-ui" id="gameStartUI">
+                    <p>🏍️ مسابقه سوپربایک Pro<br><small>با دکمه‌ها جاخالی بده و سکه‌ها رو بگیر!</small></p>
+                    <button id="playBtn">شروع گاز دادن</button>
+                    <button id="exitGameBtn1" class="exit-btn">خروج</button>
+                </div>
+            </div>
+        </div>
+
     </main>
 
     <!-- Toast Notification -->
@@ -171,6 +150,7 @@
         <i class="fa-solid fa-circle-check"></i> لینک بیو با موفقیت کپی شد!
     </div>
 
+    <script src="game.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
