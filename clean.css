@@ -1582,3 +1582,26 @@ body.dark-mode .warn-icon.high-beam-icon {
         font-size: 1.75rem;
     }
 }
+
+
+/* ==========================================================================
+   Website card (mototori.me): wine accent like the main site
+   ========================================================================== */
+.site-icon {
+    background: rgba(168, 32, 74, 0.14);
+    color: #d6406f;
+    border: 1px solid rgba(214, 64, 111, 0.3);
+}
+
+.action-card:hover .site-icon {
+    box-shadow: 0 0 16px rgba(214, 64, 111, 0.45);
+}
+
+.action-card.site-card {
+    border-color: rgba(214, 64, 111, 0.28);
+}
+
+.action-card.site-card:hover {
+    border-color: rgba(214, 64, 111, 0.5);
+    box-shadow: var(--shadow-hover), 0 0 25px rgba(214, 64, 111, 0.18);
+}
